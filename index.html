@@ -275,13 +275,14 @@ html.js .reveal.visible{opacity:1;transform:none;}
 }
 .product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b8d0ee;}
 .product-media{
-  background:linear-gradient(180deg,#c5dff4 0%,#d8ecfa 100%);
+  background:#F1F5FA;
+  aspect-ratio:4/3;
   display:flex;align-items:center;justify-content:center;
-  height:244px;padding:12px;overflow:hidden;
+  overflow:hidden;border-bottom:1px solid var(--line);
 }
 .product-media img{
-  width:100%;height:100%;object-fit:contain;
-  transition:transform .25s ease;
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .28s ease;
 }
 .product-card:hover .product-media img{transform:scale(1.03);}
 .product-body{padding:24px;display:flex;flex-direction:column;flex:1;}
@@ -503,7 +504,6 @@ html.js .reveal.visible{opacity:1;transform:none;}
   .hero .lede{font-size:.99rem;}
   .btn-row{gap:10px;margin-top:20px;}
   .btn-row .btn{flex:1 1 100%;padding:13px 18px;}
-  .product-media{height:216px;}
   .contact-item a,.contact-item span.val{font-size:.97rem;word-break:break-word;}
   .wa-panel .btn,.delivery-card .btn{width:100%;}
 }
@@ -576,7 +576,7 @@ html.js .reveal.visible{opacity:1;transform:none;}
       </div>
     </div>
     <div class="hero-art">
-      <img src="hero-drinking.jpg" alt="A man drinking Vintage Cool sachet water with a satisfied, refreshed smile" width="1200" height="800" fetchpriority="high">
+      <img src="hero-drinking.jpg" alt="A smiling Ghanaian man enjoying a chilled 500ml bottle of Vintage Cool Natural Mineral Water on a sunlit veranda in Ho, Ghana" width="1200" height="800" fetchpriority="high">
       <div class="hero-badge">FDA Registered<strong>FDA/Wt 23V-101</strong></div>
     </div>
   </div>
@@ -614,7 +614,7 @@ html.js .reveal.visible{opacity:1;transform:none;}
     <div class="products-grid">
       <article class="product-card reveal">
         <div class="product-media">
-          <img src="product-sachet-bag.jpg" alt="Bag of Vintage Cool sachet water — 500ml x 30, white printed sachets" width="1080" height="680" loading="lazy">
+          <img src="product-sachet-bag.jpg" alt="Pack of Vintage Cool sachet water — 500ml x 30 white printed sachets with chilled single sachet" width="1200" height="900" loading="lazy">
         </div>
         <div class="product-body">
           <p class="product-tag">Sachet Natural Mineral Water</p>
@@ -633,7 +633,7 @@ html.js .reveal.visible{opacity:1;transform:none;}
 
       <article class="product-card reveal">
         <div class="product-media">
-          <img src="product-bottle.jpg" alt="Vintage Cool bottled water — 500ml bottle with blue cap" width="1024" height="1024" loading="lazy">
+          <img src="product-bottle.jpg" alt="Vintage Cool bottled natural mineral water — chilled 500ml bottle with royal blue cap" width="1200" height="900" loading="lazy">
         </div>
         <div class="product-body">
           <p class="product-tag">Bottled Natural Mineral Water</p>
@@ -652,7 +652,7 @@ html.js .reveal.visible{opacity:1;transform:none;}
 
       <article class="product-card reveal">
         <div class="product-media">
-          <img src="product-dispenser-jar.jpg" alt="Vintage Cool dispenser jar — 19 liter jar with blue cap" width="1024" height="1024" loading="lazy">
+          <img src="product-dispenser-jar.jpg" alt="Vintage Cool dispenser jar — 19 litre jar with sealed royal blue cap" width="1200" height="900" loading="lazy">
         </div>
         <div class="product-body">
           <p class="product-tag">Jar-Bottled Natural Mineral Water</p>
@@ -768,7 +768,7 @@ html.js .reveal.visible{opacity:1;transform:none;}
       </ul>
     </div>
     <div class="reveal">
-      <img class="facility-photo" src="production-facility.jpg" alt="Inside the Vintage Cool production facility in Ho — workers supervising the sachet filling line" width="1536" height="1024" loading="lazy">
+      <img class="facility-photo" src="production-facility.jpg" alt="Inside the Vintage Cool production facility in Ho — quality-control technicians inspecting stainless-steel RO filtration equipment and sachet packaging" width="1350" height="900" loading="lazy">
       <p class="facility-caption">Vintage Cool production facility · Desiadenyo, Prof. Atta Mills Highway, Ho</p>
     </div>
   </div>
