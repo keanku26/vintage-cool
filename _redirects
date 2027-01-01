@@ -1,0 +1,2 @@
+# Ensure /portal always resolves with trailing slash so relative ./ PWA assets load reliably
+/portal /portal/ 301

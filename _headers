@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/portal/*
+  X-Robots-Tag: noindex, nofollow
+
+/portal/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/portal/index.html
+  Cache-Control: no-cache
+
+/portal/manifest.json
+  Cache-Control: no-cache
+
+/portal/icons/*
+  Cache-Control: public, max-age=604800
