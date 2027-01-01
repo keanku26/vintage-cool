@@ -26,8 +26,8 @@
 
 <!-- Brand Favicons & Apple Touch Icon -->
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="portal/icons/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="portal/icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -443,14 +443,6 @@ html.js .reveal.visible{opacity:1;transform:none;}
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 18px;
   font-size:.82rem;color:#9bb9d6;
 }
-.footer-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-.staff-link{
-  display:inline-flex;align-items:center;min-height:44px;padding:0 16px;
-  color:#dbeafe;text-decoration:none;font-weight:600;font-size:.85rem;
-  border-radius:999px;border:1px solid rgba(255,255,255,.24);
-  transition:background .15s,color .15s,border-color .15s;
-}
-.staff-link:hover{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45);}
 
 /* ---------- Floating Controls (Clean, Zero Overlap) ---------- */
 .wa-fab{
@@ -493,10 +485,9 @@ html.js .reveal.visible{opacity:1;transform:none;}
   .back-top{display:none;}
   .wa-fab{width:50px;height:50px;right:16px;bottom:16px;}
   .wa-fab svg{width:26px;height:26px;}
-  /* Generous footer bottom clearance so the WhatsApp button never overlaps copyright or Staff Portal */
+  /* Generous footer bottom clearance so the WhatsApp button never overlaps copyright */
   .site-footer{padding:46px 0 96px;}
   .footer-bottom{justify-content:center;text-align:center;}
-  .footer-meta{justify-content:center;}
 }
 @media (max-width:520px){
   .wrap{padding:0 16px;}
@@ -919,10 +910,7 @@ html.js .reveal.visible{opacity:1;transform:none;}
     </div>
     <div class="footer-bottom">
       <span>© <span id="copyYear">2027</span> Askpro Hub Ltd, Ho, Volta Region, Ghana</span>
-      <div class="footer-meta">
-        <span>FDA/Wt 23V-101</span>
-        <a class="staff-link" href="./portal/">Staff Portal →</a>
-      </div>
+      <span>FDA/Wt 23V-101</span>
     </div>
   </div>
 </footer>
