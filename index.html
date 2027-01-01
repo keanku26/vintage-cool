@@ -387,19 +387,43 @@ html.js .reveal.visible{opacity:1;transform:none;}
 
 .wa-panel{
   background:linear-gradient(155deg,var(--navy),var(--blue));
-  border-radius:var(--radius);padding:36px 30px;color:#fff;
-  display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+  border-radius:var(--radius);padding:34px 30px;color:#fff;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
 }
 .wa-panel::after{
   content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
   border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none;
 }
-.wa-panel h3{color:#fff;font-size:1.55rem;margin-bottom:.45em;position:relative;}
-.wa-panel p{color:rgba(255,255,255,.92);font-size:.96rem;position:relative;}
-.wa-panel .btn{position:relative;margin-top:10px;align-self:flex-start;background:#fff;color:var(--navy);}
+.wa-panel h3{color:#fff;font-size:1.55rem;margin-bottom:.35em;position:relative;}
+.wa-panel p{color:rgba(255,255,255,.92);font-size:.94rem;position:relative;margin-bottom:18px;}
+.builder-form{position:relative;display:grid;gap:14px;margin-bottom:20px;}
+.builder-label{
+  display:block;font-size:.72rem;font-weight:700;letter-spacing:.11em;
+  text-transform:uppercase;color:#c7e2ff;margin-bottom:7px;
+}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;}
+.chip-opt{
+  min-height:40px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);
+  color:#fff;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;
+  transition:background .12s ease,color .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+.chip-opt:hover{background:rgba(255,255,255,.2);}
+.chip-opt[aria-pressed="true"]{
+  background:#fff;color:var(--navy);border-color:#fff;
+  box-shadow:0 4px 12px rgba(10,54,117,.22);
+}
+.builder-input{
+  width:100%;min-height:46px;padding:10px 14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);
+  color:#fff;font-family:inherit;font-size:.93rem;
+}
+.builder-input::placeholder{color:rgba(226,241,255,.72);}
+.builder-input:focus{background:rgba(255,255,255,.18);border-color:#fff;outline:none;}
+.wa-panel .btn{position:relative;width:100%;background:#fff;color:var(--navy);}
 .wa-panel .btn svg{color:var(--wa);}
 .wa-panel .btn:hover{background:#eaf3ff;color:var(--navy);}
-.wa-hours{margin-top:20px;font-size:.85rem;color:rgba(255,255,255,.9);position:relative;}
+.wa-hours{margin:14px 0 0;font-size:.84rem;color:rgba(255,255,255,.9);position:relative;text-align:center;}
 
 /* ---------- Footer ---------- */
 .site-footer{background:var(--navy);color:#c3d8ee;padding:54px 0 32px;}
@@ -804,13 +828,41 @@ html.js .reveal.visible{opacity:1;transform:none;}
       </div>
 
       <div class="wa-panel reveal">
-        <h3>Need Water for Your Business?</h3>
-        <p>From shops and offices to schools, restaurants and events, we’re here to help you get the water you need. Tell us what you need, how much you need and where you’re located, and we’ll work with you to arrange the right supply.</p>
-        <a class="btn" href="https://wa.me/233201619171?text=Hello%20Vintage%20Cool!%20I%27d%20like%20to%20talk%20about%20regular%20water%20supply%20for%20my%20business." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.24.66-1.36 1.26-1.9 1.3-.5.05-1.1.24-3.72-.77-3.14-1.24-5.13-4.46-5.29-4.67-.15-.2-1.26-1.68-1.26-3.2 0-1.53.8-2.28 1.09-2.6.28-.3.62-.38.83-.38h.6c.2 0 .46-.07.72.55.26.63.9 2.2.98 2.36.08.16.13.35.02.56-.1.2-.16.34-.32.52-.16.19-.34.42-.48.56-.16.16-.33.34-.14.66.19.32.83 1.37 1.78 2.22 1.23 1.09 2.26 1.43 2.58 1.6.32.16.5.13.69-.08.19-.21.8-.93 1.01-1.25.21-.32.43-.26.72-.16.29.11 1.86.88 2.18 1.04.32.16.53.24.6.37.08.14.08.79-.16 1.45z"></path></svg>
-          Talk to Us on WhatsApp
-        </a>
-        <p class="wa-hours">Or call us directly: <strong>+233 59 810 7918 · +233 20 161 9171</strong></p>
+        <div>
+          <h3>Quick WhatsApp Order</h3>
+          <p>Select what you need and open a pre-filled WhatsApp message directly to our dispatch team.</p>
+          <div class="builder-form">
+            <div>
+              <span class="builder-label">1. Water Format</span>
+              <div class="chip-group" id="fmtGroup" role="group" aria-label="Select water format">
+                <button type="button" class="chip-opt" data-val="Sachet Water (500ml × 30)" aria-pressed="true">Sachet (500ml × 30)</button>
+                <button type="button" class="chip-opt" data-val="500ml Bottled Water" aria-pressed="false">500ml Bottle</button>
+                <button type="button" class="chip-opt" data-val="19L Dispenser Jars" aria-pressed="false">19L Dispenser Jar</button>
+                <button type="button" class="chip-opt" data-val="Mixed Event / Bulk Order" aria-pressed="false">Mixed / Event</button>
+              </div>
+            </div>
+            <div>
+              <span class="builder-label">2. Ordering For</span>
+              <div class="chip-group" id="typeGroup" role="group" aria-label="Select customer type">
+                <button type="button" class="chip-opt" data-val="Home / Personal" aria-pressed="true">Home</button>
+                <button type="button" class="chip-opt" data-val="Shop / Wholesale" aria-pressed="false">Shop / Wholesale</button>
+                <button type="button" class="chip-opt" data-val="Office / Institution" aria-pressed="false">Office</button>
+                <button type="button" class="chip-opt" data-val="Event Supply" aria-pressed="false">Event</button>
+              </div>
+            </div>
+            <div>
+              <label class="builder-label" for="locInput">3. Your Area &amp; Quantity (Optional)</label>
+              <input id="locInput" class="builder-input" type="text" placeholder="e.g. 20 bags to Ho Bankoe, or 100 bags for event in Sokode">
+            </div>
+          </div>
+        </div>
+        <div>
+          <a id="waBuilderBtn" class="btn" href="https://wa.me/233201619171?text=Hello%20Vintage%20Cool!%20I%27d%20like%20to%20order%20Sachet%20Water%20(500ml%20%C3%97%2030)%20for%20Home%20%2F%20Personal." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.24.66-1.36 1.26-1.9 1.3-.5.05-1.1.24-3.72-.77-3.14-1.24-5.13-4.46-5.29-4.67-.15-.2-1.26-1.68-1.26-3.2 0-1.53.8-2.28 1.09-2.6.28-.3.62-.38.83-.38h.6c.2 0 .46-.07.72.55.26.63.9 2.2.98 2.36.08.16.13.35.02.56-.1.2-.16.34-.32.52-.16.19-.34.42-.48.56-.16.16-.33.34-.14.66.19.32.83 1.37 1.78 2.22 1.23 1.09 2.26 1.43 2.58 1.6.32.16.5.13.69-.08.19-.21.8-.93 1.01-1.25.21-.32.43-.26.72-.16.29.11 1.86.88 2.18 1.04.32.16.53.24.6.37.08.14.08.79-.16 1.45z"></path></svg>
+            Send Order on WhatsApp
+          </a>
+          <p class="wa-hours">Or call us directly: <strong>+233 59 810 7918 · +233 20 161 9171</strong></p>
+        </div>
       </div>
     </div>
   </div>
@@ -960,6 +1012,37 @@ html.js .reveal.visible{opacity:1;transform:none;}
   } else {
     revealEls.forEach(function(el){ el.classList.add('visible'); });
   }
+
+  /* Quick WhatsApp Order Builder */
+  var fmt = 'Sachet Water (500ml × 30)';
+  var custType = 'Home / Personal';
+  var locInput = document.getElementById('locInput');
+  var waBtn = document.getElementById('waBuilderBtn');
+
+  function updateOrderHref(){
+    var loc = (locInput && locInput.value || '').trim();
+    var msg = 'Hello Vintage Cool! I\'d like to order ' + fmt + ' for ' + custType + '.';
+    if (loc) msg += ' Details / Location: ' + loc;
+    if (waBtn) waBtn.href = 'https://wa.me/233201619171?text=' + encodeURIComponent(msg);
+  }
+
+  function bindChips(groupId, onSelect){
+    var g = document.getElementById(groupId);
+    if (!g) return;
+    var btns = Array.prototype.slice.call(g.querySelectorAll('.chip-opt'));
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+        onSelect(btn.getAttribute('data-val'));
+        updateOrderHref();
+      });
+    });
+  }
+
+  bindChips('fmtGroup', function(v){ fmt = v; });
+  bindChips('typeGroup', function(v){ custType = v; });
+  if (locInput) locInput.addEventListener('input', updateOrderHref);
+  updateOrderHref();
 })();
 </script>
 </body>
